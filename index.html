@@ -21,7 +21,6 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
     a { color: var(--green); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
@@ -33,15 +32,11 @@
       min-height: 4.25rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
       border-bottom: 1px solid var(--rule);
     }
 
     .profile-link { font-size: .85rem; font-weight: 650; text-decoration: none; }
-    .profile-link:hover, nav a:hover { text-decoration: underline; }
-    nav { display: flex; gap: clamp(.7rem, 3vw, 1.6rem); }
-    nav a { color: var(--muted); font-size: .83rem; text-decoration: none; white-space: nowrap; }
+    .profile-link:hover { text-decoration: underline; }
 
     .hero { padding-block: clamp(3.2rem, 8vw, 5.25rem) clamp(2rem, 5vw, 3.1rem); }
     .intro { margin: 0 0 .9rem; color: var(--green); font-size: .9rem; font-weight: 650; letter-spacing: .11em; }
@@ -101,7 +96,7 @@
       transform: translateX(-50%);
     }
 
-    .year {
+    .event {
       --dot: .65rem;
       --node-y: 0rem;
       --join-y: 2.08rem;
@@ -109,13 +104,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: start;
-      min-height: 5.8rem;
-      padding-bottom: .9rem;
-      scroll-margin-top: 1rem;
+      padding-bottom: 1.2rem;
     }
 
-    .year:nth-child(2n) { --join-y: 1.03rem; --node-y: var(--drop); }
-    .year:nth-child(2), .year:nth-child(3) { --dot: .95rem; }
+    .event:nth-child(even) { --join-y: 1.03rem; --node-y: var(--drop); }
+    .event:nth-child(4n + 2), .event:nth-child(4n + 3) { --dot: .95rem; }
 
     .branch {
       position: absolute;
@@ -139,8 +132,8 @@
       transform: translate(50%, -50%);
     }
 
-    .year:nth-child(2n) .branch { border-image: linear-gradient(to right, var(--line) var(--elbow), transparent var(--elbow)) 1; }
-    .year:nth-child(2n) .branch::before {
+    .event:nth-child(even) .branch { border-image: linear-gradient(to right, var(--line) var(--elbow), transparent var(--elbow)) 1; }
+    .event:nth-child(even) .branch::before {
       content: "";
       position: absolute;
       inset: -.125rem 0 0 var(--elbow);
@@ -149,10 +142,10 @@
       border-bottom-left-radius: .5rem;
     }
 
-    .year:nth-child(2) .branch::after, .year:nth-child(3) .branch::after { background: var(--green); }
-    .year:nth-child(odd) .branch { left: auto; right: 50%; transform: scaleX(-1); }
+    .event:nth-child(4n + 2) .branch::after, .event:nth-child(4n + 3) .branch::after { background: var(--green); }
+    .event:nth-child(odd) .branch { left: auto; right: 50%; transform: scaleX(-1); }
 
-    .year-content {
+    .event-card {
       grid-column: 2;
       min-width: 0;
       width: min(100% - var(--inset), 22rem);
@@ -164,17 +157,11 @@
       box-shadow: 0 2px 0 #243d2910;
     }
 
-    .year:nth-child(odd) .year-content { grid-column: 1; justify-self: end; margin: 0 var(--inset) 0 0; }
-    .year:target .year-content { outline: 2px solid var(--green); outline-offset: 3px; }
-    h2 { margin: 0; font-size: 1.35rem; line-height: 1.65; }
-    .entries { list-style: none; margin: .8rem 0 0; padding: 0; }
-    .entries li { padding: .9rem 0; border-top: 1px solid var(--rule); }
-    .entries li:last-child { padding-bottom: .2rem; }
-    .entries h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.03rem; }
-    .entries p { margin: .42rem 0 0; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
-    .entries .meta { font-size: .81rem; }
-    .entries time { font-family: var(--mono); }
-    .entries a { display: inline-block; margin-top: .5rem; font-size: .86rem; }
+    .event:nth-child(odd) .event-card { grid-column: 1; justify-self: end; margin: 0 var(--inset) 0 0; }
+    .event-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.42; overflow-wrap: anywhere; }
+    .meta { margin: 0 0 .38rem; color: var(--muted); font-size: .81rem; line-height: 1.6; }
+    .meta time { font-family: var(--mono); white-space: nowrap; }
+    .event-card a { display: inline-block; margin-top: .55rem; font-size: .83rem; }
 
     .status { margin: 1rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.6; }
 
@@ -182,9 +169,9 @@
       .shell { width: calc(100% - 2rem); }
       .timeline { --rail: 1rem; --arm: 2.15rem; --elbow: .65rem; }
       .timeline::before, .timeline::after { left: var(--rail); }
-      .year { grid-template-columns: 1fr; min-height: 5.25rem; }
-      .year .branch, .year:nth-child(odd) .branch { right: auto; left: var(--rail); transform: none; }
-      .year .year-content, .year:nth-child(odd) .year-content {
+      .event { grid-template-columns: 1fr; }
+      .event .branch, .event:nth-child(odd) .branch { right: auto; left: var(--rail); transform: none; }
+      .event .event-card, .event:nth-child(odd) .event-card {
         grid-column: 1;
         justify-self: stretch;
         width: auto;
@@ -192,18 +179,11 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header class="shell topbar">
     <a class="profile-link" href="https://github.com/siang951125-debug">GitHub 個人檔案</a>
-    <nav aria-label="按年級查看">
-      <a href="#year-1">大一</a>
-      <a href="#year-2">大二</a>
-      <a href="#year-3">大三</a>
-      <a href="#year-4">大四</a>
-    </nav>
   </header>
   <main class="shell">
     <header class="hero">
@@ -212,77 +192,111 @@
       <p class="summary">參加過的活動、做過的專案，以及值得記下來的事。</p>
     </header>
 
-    <section class="timeline-panel" aria-label="大學時間軸">
-      <ol class="timeline">
-        <li class="year" id="year-1">
-          <span class="branch" aria-hidden="true"></span>
-          <div class="year-content"><h2>大一</h2><ul class="entries" hidden></ul></div>
-        </li>
-        <li class="year" id="year-2">
-          <span class="branch" aria-hidden="true"></span>
-          <div class="year-content"><h2>大二</h2><ul class="entries" hidden></ul></div>
-        </li>
-        <li class="year" id="year-3">
-          <span class="branch" aria-hidden="true"></span>
-          <div class="year-content"><h2>大三</h2><ul class="entries" hidden></ul></div>
-        </li>
-        <li class="year" id="year-4">
-          <span class="branch" aria-hidden="true"></span>
-          <div class="year-content"><h2>大四</h2><ul class="entries" hidden></ul></div>
-        </li>
-      </ol>
+    <section class="timeline-panel" aria-label="大學時間軸" hidden>
+      <ol class="timeline" role="list"></ol>
     </section>
     <p class="status" id="timeline-status" role="status">目前還沒有活動或專案紀錄。</p>
   </main>
 
-  <!-- Add records as JSON objects: year (1–4), title, optional date (YYYY-MM or YYYY-MM-DD), role, detail, and URL. -->
-  <script type="application/json" id="timeline-data">[]</script>
+  <!-- Records use title, date, and optional endDate, label, and URL. Dates use YYYY-MM or YYYY-MM-DD. -->
+  <script type="application/json" id="timeline-data">
+    [
+      {
+        "title": "Cybersecurity Summer Camp 2025",
+        "date": "2025-08-23",
+        "endDate": "2025-08-24",
+        "url": "https://www.hchs.kh.edu.tw/wp-content/uploads/doc/hchs864/%E5%85%83%E6%99%BA%E5%A4%A7%E5%AD%B8%E8%B3%87%E8%A8%8A%E7%AE%A1%E7%90%86%E5%AD%B8%E7%B3%BB%E8%BE%A6%E7%90%862025%20%E6%9A%91%E6%9C%9F%E8%B3%87%E5%AE%89%E9%AB%94%E9%A9%97%E7%87%9F.pdf"
+      },
+      {
+        "title": "YZUIMSC Corner",
+        "date": "2026-08-01",
+        "endDate": "2027-01-08",
+        "label": "文書",
+        "url": "https://www.yzu.edu.tw/admin/aa/index.php/tw/news-tw/2197-114xue-nian-du-xing-shi-li-gong-gao-2",
+        "sourceLabel": "校方行事曆"
+      },
+      {
+        "title": "YZUIMSC Cybersecurity Summer Camp 2026",
+        "date": "2026-08-15",
+        "endDate": "2026-08-16",
+        "url": "https://yznews.yzu.edu.tw/index.php/en-us/yzu-campus-news-en/1054en-1"
+      },
+      {
+        "title": "HITCON 2026",
+        "date": "2026-08-21",
+        "endDate": "2026-08-22",
+        "url": "https://hitcon.org/2026/en-US/"
+      },
+      {
+        "title": "Penetration Testing",
+        "date": "2026-10-05"
+      },
+      {
+        "title": "Penetration Testing",
+        "date": "2026-10-12"
+      },
+      {
+        "title": "AIS3 EOF CTF 2027",
+        "date": "2026-12-19",
+        "endDate": "2026-12-21",
+        "label": "Qualifiers",
+        "url": "https://ais3.org/eof/2027/rule.html"
+      },
+      {
+        "title": "AIS3 HACKATHON",
+        "date": "2027-01-09",
+        "label": "2nd Edition · Finals"
+      }
+    ]
+  </script>
   <script>
-    function addEntry(record) {
-      if (!record || ![1, 2, 3, 4].includes(record.year) || typeof record.title !== 'string' || !record.title.trim()) return false;
+    function createTime(value) {
+      const time = document.createElement('time');
+      time.dateTime = value;
+      time.textContent = value.replaceAll('-', '/');
+      return time;
+    }
 
-      const list = document.querySelector(`#year-${record.year} .entries`);
+    function createEvent(record) {
       const item = document.createElement('li');
-      const title = document.createElement('h3');
+      item.className = 'event';
+
+      const branch = document.createElement('span');
+      branch.className = 'branch';
+      branch.setAttribute('aria-hidden', 'true');
+
+      const card = document.createElement('article');
+      card.className = 'event-card';
+
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.append(createTime(record.date));
+      if (record.endDate) meta.append(' – ', createTime(record.endDate));
+      if (record.label) meta.append(` · ${record.label}`);
+
+      const title = document.createElement('h2');
       title.textContent = record.title;
-      item.append(title);
-
-      if (record.date || record.role) {
-        const meta = document.createElement('p');
-        meta.className = 'meta';
-        if (record.date) {
-          const date = document.createElement('time');
-          date.dateTime = record.date;
-          date.textContent = record.date.replaceAll('-', '/');
-          meta.append(date);
-        }
-        if (record.role) meta.append(record.date ? ` · ${record.role}` : record.role);
-        item.append(meta);
-      }
-
-      if (record.detail) {
-        const detail = document.createElement('p');
-        detail.textContent = record.detail;
-        item.append(detail);
-      }
+      title.lang = 'en';
+      card.append(meta, title);
 
       if (typeof record.url === 'string' && /^https?:\/\//i.test(record.url)) {
         const link = document.createElement('a');
         link.href = record.url;
-        link.textContent = '查看相關連結';
-        link.setAttribute('aria-label', `查看「${record.title}」的相關連結`);
-        item.append(link);
+        link.textContent = record.sourceLabel || '活動來源';
+        link.setAttribute('aria-label', `${record.title}：${link.textContent}`);
+        card.append(link);
       }
 
-      list.append(item);
-      list.hidden = false;
-      return true;
+      item.append(branch, card);
+      return item;
     }
 
     try {
       const records = JSON.parse(document.querySelector('#timeline-data').textContent);
-      const count = records.filter(addEntry).length;
-      document.querySelector('#timeline-status').hidden = count > 0;
+      const events = records.sort((a, b) => a.date.localeCompare(b.date)).map(createEvent);
+      document.querySelector('.timeline').replaceChildren(...events);
+      document.querySelector('.timeline-panel').hidden = events.length === 0;
+      document.querySelector('#timeline-status').hidden = events.length > 0;
     } catch (error) {
       document.querySelector('#timeline-status').textContent = '目前無法讀取紀錄。';
       console.error(error);
