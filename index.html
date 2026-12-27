@@ -168,6 +168,7 @@
     .event-card summary:hover { background: #f9faf3; }
     .event-card summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     .event-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.42; overflow-wrap: anywhere; }
+    .event-role { white-space: nowrap; }
     .meta { display: block; margin: 0 0 .38rem; color: var(--muted); font-size: .81rem; font-weight: 400; line-height: 1.6; }
     .meta time { font-family: var(--mono); white-space: nowrap; }
 
@@ -250,7 +251,7 @@
         "title": "YZUIMSC Corner",
         "date": "2026-08-01",
         "endDate": "2027-01-08",
-        "label": "文書",
+        "role": "文書",
         "url": "https://www.yzu.edu.tw/admin/aa/index.php/tw/news-tw/2197-114xue-nian-du-xing-shi-li-gong-gao-2",
         "sourceLabel": "校方行事曆"
       },
@@ -373,7 +374,14 @@
       const toggle = document.createElement('span');
       toggle.className = 'toggle-mark';
       toggle.setAttribute('aria-hidden', 'true');
-      heading.append(meta, title, toggle);
+      heading.append(meta, title);
+      if (record.role) {
+        const role = document.createElement('span');
+        role.className = 'event-role';
+        role.textContent = `· ${record.role}`;
+        heading.append(' ', role);
+      }
+      heading.append(toggle);
       summary.append(heading);
       card.append(summary, createDetails(record));
 
