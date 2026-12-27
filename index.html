@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TimeTree 記錄大學期間參與的活動、完成的專案與其他經歷。">
+  <meta name="theme-color" content="#f5f5ee">
+  <title>TimeTree｜我的大學紀錄</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f5ee;
+      --card: #fffef8;
+      --ink: #1b2a22;
+      --muted: #516052;
+      --green: #2c6046;
+      --line: #75917c;
+      --rule: #d7ded0;
+      --sans: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: var(--green); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+
+    .shell { width: min(100% - 3rem, 62rem); margin-inline: auto; }
+    main { padding-bottom: 2.4rem; }
+
+    .topbar {
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .profile-link { font-size: .85rem; font-weight: 650; text-decoration: none; }
+    .profile-link:hover, nav a:hover { text-decoration: underline; }
+    nav { display: flex; gap: clamp(.7rem, 3vw, 1.6rem); }
+    nav a { color: var(--muted); font-size: .83rem; text-decoration: none; white-space: nowrap; }
+
+    .hero { padding-block: clamp(3.2rem, 8vw, 5.25rem) clamp(2rem, 5vw, 3.1rem); }
+    .intro { margin: 0 0 .9rem; color: var(--green); font-size: .9rem; font-weight: 650; letter-spacing: .11em; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.6rem, 13vw, 8.5rem);
+      font-weight: 730;
+      letter-spacing: -.09em;
+      line-height: .92;
+    }
+
+    .summary { margin: 1.4rem 0 0; color: var(--muted); font-size: clamp(.95rem, 2vw, 1.08rem); line-height: 1.75; }
+
+    .timeline-panel {
+      --grid: 24px;
+      position: relative;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      background-color: #eef1e7;
+      background-image: radial-gradient(circle, #82927c45 .75px, transparent 1px);
+      background-position: center top;
+      background-size: var(--grid) var(--grid);
+    }
+
+    .timeline {
+      --arm: clamp(2.5rem, 8vw, 6.25rem);
+      --elbow: clamp(.8rem, 3vw, 2.25rem);
+      --inset: calc(var(--arm) + .85rem);
+      --drop: 1.05rem;
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 1.6rem 0 1.8rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: .3rem auto .3rem 50%;
+      width: 2px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .timeline::after {
+      content: "";
+      position: absolute;
+      bottom: .05rem;
+      left: 50%;
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: var(--green);
+      transform: translateX(-50%);
+    }
+
+    .year {
+      --dot: .65rem;
+      --node-y: 0rem;
+      --join-y: 2.08rem;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      min-height: 5.8rem;
+      padding-bottom: .9rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .year:nth-child(2n) { --join-y: 1.03rem; --node-y: var(--drop); }
+    .year:nth-child(2), .year:nth-child(3) { --dot: .95rem; }
+
+    .branch {
+      position: absolute;
+      top: var(--join-y);
+      left: 50%;
+      width: var(--arm);
+      height: var(--drop);
+      border-top: 2px solid var(--line);
+    }
+
+    .branch::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--node-y) - .0625rem);
+      right: 0;
+      width: var(--dot);
+      height: var(--dot);
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      background: var(--card);
+      transform: translate(50%, -50%);
+    }
+
+    .year:nth-child(2n) .branch { border-image: linear-gradient(to right, var(--line) var(--elbow), transparent var(--elbow)) 1; }
+    .year:nth-child(2n) .branch::before {
+      content: "";
+      position: absolute;
+      inset: -.125rem 0 0 var(--elbow);
+      border-bottom: 2px solid var(--line);
+      border-left: 2px solid var(--line);
+      border-bottom-left-radius: .5rem;
+    }
+
+    .year:nth-child(2) .branch::after, .year:nth-child(3) .branch::after { background: var(--green); }
+    .year:nth-child(odd) .branch { left: auto; right: 50%; transform: scaleX(-1); }
+
+    .year-content {
+      grid-column: 2;
+      min-width: 0;
+      width: min(100% - var(--inset), 22rem);
+      margin-left: var(--inset);
+      padding: .9rem 1.15rem;
+      border: 1px solid var(--rule);
+      border-radius: .7rem;
+      background: var(--card);
+      box-shadow: 0 2px 0 #243d2910;
+    }
+
+    .year:nth-child(odd) .year-content { grid-column: 1; justify-self: end; margin: 0 var(--inset) 0 0; }
+    .year:target .year-content { outline: 2px solid var(--green); outline-offset: 3px; }
+    h2 { margin: 0; font-size: 1.35rem; line-height: 1.65; }
+    .entries { list-style: none; margin: .8rem 0 0; padding: 0; }
+    .entries li { padding: .9rem 0; border-top: 1px solid var(--rule); }
+    .entries li:last-child { padding-bottom: .2rem; }
+    .entries h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.03rem; }
+    .entries p { margin: .42rem 0 0; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+    .entries .meta { font-size: .81rem; }
+    .entries time { font-family: var(--mono); }
+    .entries a { display: inline-block; margin-top: .5rem; font-size: .86rem; }
+
+    .status { margin: 1rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+
+    @media (max-width: 39rem) {
+      .shell { width: calc(100% - 2rem); }
+      .timeline { --rail: 1rem; --arm: 2.15rem; --elbow: .65rem; }
+      .timeline::before, .timeline::after { left: var(--rail); }
+      .year { grid-template-columns: 1fr; min-height: 5.25rem; }
+      .year .branch, .year:nth-child(odd) .branch { right: auto; left: var(--rail); transform: none; }
+      .year .year-content, .year:nth-child(odd) .year-content {
+        grid-column: 1;
+        justify-self: stretch;
+        width: auto;
+        margin: 0 0 0 calc(var(--rail) + var(--inset));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="profile-link" href="https://github.com/siang951125-debug">GitHub 個人檔案</a>
+    <nav aria-label="按年級查看">
+      <a href="#year-1">大一</a>
+      <a href="#year-2">大二</a>
+      <a href="#year-3">大三</a>
+      <a href="#year-4">大四</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <p class="intro">我的大學紀錄</p>
+      <h1>TimeTree</h1>
+      <p class="summary">參加過的活動、做過的專案，以及值得記下來的事。</p>
+    </header>
+
+    <section class="timeline-panel" aria-label="大學時間軸">
+      <ol class="timeline">
+        <li class="year" id="year-1">
+          <span class="branch" aria-hidden="true"></span>
+          <div class="year-content"><h2>大一</h2><ul class="entries" hidden></ul></div>
+        </li>
+        <li class="year" id="year-2">
+          <span class="branch" aria-hidden="true"></span>
+          <div class="year-content"><h2>大二</h2><ul class="entries" hidden></ul></div>
+        </li>
+        <li class="year" id="year-3">
+          <span class="branch" aria-hidden="true"></span>
+          <div class="year-content"><h2>大三</h2><ul class="entries" hidden></ul></div>
+        </li>
+        <li class="year" id="year-4">
+          <span class="branch" aria-hidden="true"></span>
+          <div class="year-content"><h2>大四</h2><ul class="entries" hidden></ul></div>
+        </li>
+      </ol>
+    </section>
+    <p class="status" id="timeline-status" role="status">目前還沒有活動或專案紀錄。</p>
+  </main>
+
+  <!-- Add records as JSON objects: year (1–4), title, optional date (YYYY-MM or YYYY-MM-DD), role, detail, and URL. -->
+  <script type="application/json" id="timeline-data">[]</script>
+  <script>
+    function addEntry(record) {
+      if (!record || ![1, 2, 3, 4].includes(record.year) || typeof record.title !== 'string' || !record.title.trim()) return false;
+
+      const list = document.querySelector(`#year-${record.year} .entries`);
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = record.title;
+      item.append(title);
+
+      if (record.date || record.role) {
+        const meta = document.createElement('p');
+        meta.className = 'meta';
+        if (record.date) {
+          const date = document.createElement('time');
+          date.dateTime = record.date;
+          date.textContent = record.date.replaceAll('-', '/');
+          meta.append(date);
+        }
+        if (record.role) meta.append(record.date ? ` · ${record.role}` : record.role);
+        item.append(meta);
+      }
+
+      if (record.detail) {
+        const detail = document.createElement('p');
+        detail.textContent = record.detail;
+        item.append(detail);
+      }
+
+      if (typeof record.url === 'string' && /^https?:\/\//i.test(record.url)) {
+        const link = document.createElement('a');
+        link.href = record.url;
+        link.textContent = '查看相關連結';
+        link.setAttribute('aria-label', `查看「${record.title}」的相關連結`);
+        item.append(link);
+      }
+
+      list.append(item);
+      list.hidden = false;
+      return true;
+    }
+
+    try {
+      const records = JSON.parse(document.querySelector('#timeline-data').textContent);
+      const count = records.filter(addEntry).length;
+      document.querySelector('#timeline-status').hidden = count > 0;
+    } catch (error) {
+      document.querySelector('#timeline-status').textContent = '目前無法讀取紀錄。';
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
