@@ -34,7 +34,7 @@
     a:focus-visible { outline: 2px solid var(--light); outline-offset: 5px; }
 
     .shell { width: min(100% - 3rem, 64rem); margin-inline: auto; }
-    main { padding-bottom: clamp(3rem, 8vw, 6rem); }
+    main { padding-bottom: clamp(12rem, 17vw, 16rem); }
 
     .ocean-light {
       position: absolute;
@@ -97,6 +97,234 @@
       from { transform: translate(0, 0); }
       to { transform: translate(10px, -19px); }
     }
+
+    .ocean-animals {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .creature {
+      position: absolute;
+      scale: var(--animal-scale, 1);
+      animation: swim var(--swim-period, 12s) ease-in-out infinite alternate;
+    }
+    @keyframes swim {
+      from { translate: 0 0; }
+      to { translate: var(--swim-x, .5rem) var(--swim-y, -.65rem); }
+    }
+
+    .fish-school {
+      --swim-x: 1.9rem;
+      --swim-y: -.8rem;
+      --swim-period: 13s;
+      top: clamp(8.3rem, 14vw, 12rem);
+      left: clamp(1.1rem, 10vw, 10rem);
+      width: 6.3rem;
+      height: 4.2rem;
+      rotate: -7deg;
+      opacity: .83;
+    }
+    .fish {
+      position: absolute;
+      width: 2.05rem;
+      height: 1.04rem;
+      border-radius: 54% 54% 50% 50%;
+      background: radial-gradient(circle at 72% 37%, #153f59 0 1.25px, transparent 1.8px), linear-gradient(#acd9ea, #5794b6);
+    }
+    .fish::before {
+      content: "";
+      position: absolute;
+      inset: .12rem auto .09rem -.49rem;
+      width: .74rem;
+      background: #75b3d1;
+      clip-path: polygon(0 0, 100% 50%, 0 100%, 26% 50%);
+      transform-origin: right center;
+      animation: tail-flick .75s ease-in-out infinite alternate;
+    }
+    @keyframes tail-flick { to { transform: rotate(12deg) scaleX(.76); } }
+    .fish:nth-child(1) { inset: 1.25rem auto auto 1.25rem; }
+    .fish:nth-child(2) { inset: 0 auto auto 3.9rem; scale: .72; }
+    .fish:nth-child(3) { inset: 2.85rem auto auto 3.1rem; scale: .57; opacity: .72; }
+
+    .sea-turtle {
+      --swim-x: .85rem;
+      --swim-y: .78rem;
+      --swim-period: 15s;
+      top: clamp(12.8rem, 22vw, 18rem);
+      right: clamp(1.65rem, 10vw, 11rem);
+      width: 6.1rem;
+      height: 4.4rem;
+      rotate: -13deg;
+      opacity: .86;
+    }
+    .sea-turtle::before, .sea-turtle::after {
+      content: "";
+      position: absolute;
+      background: #78a8a5;
+    }
+    .sea-turtle::before { inset: 49% auto auto 4%; width: 21%; height: 9%; border-radius: 90% 30% 30% 80%; rotate: 8deg; }
+    .sea-turtle::after {
+      inset: 33% 5% auto auto;
+      width: 24%;
+      height: 31%;
+      border-radius: 39% 62% 58% 46%;
+      background: radial-gradient(circle at 67% 37%, #1b3b49 0 1.6px, transparent 2px), #90beb4;
+    }
+    .turtle-flipper {
+      position: absolute;
+      border-radius: 52% 60% 59% 68%;
+      background: #75a9a9;
+    }
+    .turtle-flipper:nth-child(1) { inset: 11% auto auto 31%; width: 30%; height: 20%; rotate: -26deg; }
+    .turtle-flipper:nth-child(2) { inset: 66% auto auto 24%; width: 39%; height: 23%; rotate: -22deg; transform-origin: right center; animation: paddle 3.6s ease-in-out infinite alternate; }
+    .turtle-flipper:nth-child(3) { inset: 61% auto auto 9%; width: 21%; height: 15%; rotate: -25deg; }
+    @keyframes paddle { to { transform: rotate(27deg); } }
+    .turtle-shell {
+      position: absolute;
+      inset: 24% auto auto 18%;
+      width: 63%;
+      height: 52%;
+      border: 1px solid #9dc8b8;
+      border-radius: 52% 56% 52% 54%;
+      background: radial-gradient(ellipse at 42% 38%, #9fc6b2 0 24%, transparent 27%), linear-gradient(148deg, #7fae9f, #4d7f78);
+      box-shadow: inset 0 -.19rem #335d5d5c, 0 0 1.1rem #74c3b029;
+    }
+
+    .jellyfish {
+      --swim-x: -.6rem;
+      --swim-y: -1.05rem;
+      --swim-period: 10s;
+      top: 41%;
+      right: clamp(.65rem, calc((100% - 71rem) / 4), 5rem);
+      width: 3.6rem;
+      height: 5.3rem;
+      rotate: -11deg;
+      opacity: .86;
+    }
+    .jellyfish::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 3% 1% auto;
+      height: 44%;
+      border: 1px solid #b4d9fa;
+      border-radius: 50% 50% 37% 37% / 74% 74% 27% 27%;
+      background:
+        radial-gradient(circle at 39% 65%, #4b6486 0 1.05px, transparent 1.5px),
+        radial-gradient(circle at 63% 65%, #4b6486 0 1.05px, transparent 1.5px),
+        linear-gradient(#acbce8df, #7594c7bf);
+      box-shadow: inset 0 -.22rem #99d9f476, 0 0 1.1rem #9cc9f64e;
+    }
+
+    .jelly-tentacles, .squid-arms {
+      position: absolute;
+      display: flex;
+      justify-content: space-between;
+    }
+    .jelly-tentacles { inset: 41% 14% auto; height: 56%; }
+    .jelly-tentacles span {
+      width: 26%;
+      height: 72%;
+      border-left: 2px solid #a2bce2a8;
+      border-radius: 30% 0 0 40%;
+      rotate: 9deg;
+    }
+    .jelly-tentacles span:nth-child(2) { height: 89%; rotate: -7deg; }
+    .jelly-tentacles span:nth-child(3) { height: 100%; rotate: -15deg; }
+
+    .seafloor {
+      position: absolute;
+      inset: auto 0 0;
+      height: 4rem;
+      background:
+        radial-gradient(ellipse 51% 175% at 24% 171%, #112136 0 68%, transparent 69%),
+        radial-gradient(ellipse 65% 187% at 70% 185%, #102032 0 69%, transparent 70%);
+      opacity: .8;
+    }
+
+    .colossal-squid {
+      --swim-x: -.6rem;
+      --swim-y: -.75rem;
+      --swim-period: 12s;
+      right: clamp(2rem, 18vw, 16rem);
+      bottom: 3.15rem;
+      width: 8rem;
+      height: 8.3rem;
+      rotate: 17deg;
+      opacity: .95;
+    }
+    .squid-mantle {
+      position: absolute;
+      inset: 5% 24% auto;
+      height: 56%;
+      border: 1px solid #ddbdce;
+      border-radius: 53% 53% 40% 40% / 72% 72% 28% 28%;
+      background: radial-gradient(ellipse at 34% 30%, #d1abc9 0 14%, transparent 26%), linear-gradient(150deg, #be97b0, #82668f);
+      box-shadow: 0 0 1.1rem #a58ab550;
+    }
+    .squid-mantle::before, .squid-mantle::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      width: 40%;
+      height: 39%;
+      border: 1px solid #c7aac7;
+      background: #9980ab;
+    }
+    .squid-mantle::before { left: -21%; border-radius: 81% 16% 62% 45%; rotate: 24deg; }
+    .squid-mantle::after { right: -21%; border-radius: 16% 81% 45% 62%; rotate: -24deg; }
+    .squid-face {
+      position: absolute;
+      inset: 45% 25% auto;
+      height: 25%;
+      border-radius: 42% 41% 42% 43%;
+      background:
+        radial-gradient(circle at 32% 42%, #eae6ef 0 1px, #30253e 1.5px 2.8px, transparent 3.4px),
+        radial-gradient(circle at 68% 42%, #eae6ef 0 1px, #30253e 1.5px 2.8px, transparent 3.4px),
+        linear-gradient(#ceafc6, #a483aa);
+      box-shadow: inset 0 -1px #d5bfd2ad;
+    }
+    .squid-face::after {
+      content: "";
+      position: absolute;
+      inset: 54% 45% auto;
+      height: 17%;
+      border-bottom: 1px solid #5c405f;
+      border-radius: 50%;
+    }
+    .squid-arms { inset: 59% 18% auto; height: 42%; }
+    .squid-arms span { width: 20%; height: 75%; border-left: 3px solid #a889b0; border-radius: 30% 0 0 65%; rotate: 17deg; }
+    .squid-arms span:nth-child(even) { height: 89%; rotate: -12deg; }
+    .squid-arms span:last-child { height: 100%; rotate: -25deg; }
+
+    .sea-pig {
+      --swim-x: .9rem;
+      --swim-y: 0;
+      --swim-period: 9s;
+      bottom: 1.35rem;
+      left: clamp(1.65rem, 21vw, 21rem);
+      width: 4.1rem;
+      height: 2.65rem;
+      opacity: .9;
+    }
+    .sea-pig::after {
+      content: "";
+      position: absolute;
+      inset: 24% 1% auto;
+      height: 48%;
+      border: 1px solid #cbaacb;
+      border-radius: 50% 58% 43% 55%;
+      background: radial-gradient(circle at 80% 43%, #463950 0 1.3px, transparent 1.8px), linear-gradient(#d9aec8, #9d799e);
+    }
+    .sea-pig-feet { position: absolute; inset: 59% 13% auto; height: 35%; display: flex; justify-content: space-between; }
+    .sea-pig-feet span { width: 11%; height: 100%; border-radius: 0 0 45% 45%; background: #b390b6; rotate: 14deg; }
+    .sea-pig-feet span:nth-child(even) { height: 88%; rotate: -12deg; }
+    .sea-pig-feelers { position: absolute; inset: 6% 27% auto auto; width: 29%; height: 33%; }
+    .sea-pig-feelers::before, .sea-pig-feelers::after { content: ""; position: absolute; width: 20%; height: 100%; border-radius: 50%; background: #bd9bbf; rotate: -22deg; }
+    .sea-pig-feelers::after { right: 0; rotate: 21deg; height: 81%; }
 
     .topbar {
       min-height: 4.25rem;
@@ -306,6 +534,11 @@
     @media (max-width: 39rem) {
       .shell { width: calc(100% - 2rem); }
       .topbar { min-height: 3.65rem; }
+      .fish-school { --animal-scale: .57; --swim-x: .7rem; top: 6.8rem; left: .8rem; transform-origin: left top; }
+      .sea-turtle { --animal-scale: .64; --swim-x: -.38rem; top: 13.4rem; right: .9rem; transform-origin: right top; }
+      .jellyfish { --animal-scale: .45; --swim-x: .06rem; left: .12rem; right: auto; transform-origin: left center; }
+      .colossal-squid { --animal-scale: .76; right: 1.6rem; bottom: 2.6rem; }
+      .sea-pig { --animal-scale: .82; bottom: 1.2rem; }
       .timeline-panel { background-position: left top; background-size: 65% 100%; background-repeat: no-repeat; }
       .timeline { --rail: .62rem; --arm: 1.75rem; --elbow: .59rem; }
       .event { grid-template-columns: 1fr; }
@@ -324,13 +557,30 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .marine-snow, .event-card[open] .event-details { animation: none; }
+      .marine-snow, .creature, .fish::before, .turtle-flipper, .event-card[open] .event-details { animation: none; }
       .event-card { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="ocean-light" aria-hidden="true"><div class="marine-snow"></div></div>
+  <div class="ocean-animals" aria-hidden="true">
+    <div class="creature fish-school"><span class="fish"></span><span class="fish"></span><span class="fish"></span></div>
+    <div class="creature sea-turtle">
+      <span class="turtle-flipper"></span><span class="turtle-flipper"></span><span class="turtle-flipper"></span>
+      <span class="turtle-shell"></span>
+    </div>
+    <div class="creature jellyfish"><span class="jelly-tentacles"><span></span><span></span><span></span></span></div>
+    <div class="seafloor"></div>
+    <div class="creature colossal-squid">
+      <span class="squid-arms"><span></span><span></span><span></span><span></span><span></span></span>
+      <span class="squid-mantle"></span><span class="squid-face"></span>
+    </div>
+    <div class="creature sea-pig">
+      <span class="sea-pig-feet"><span></span><span></span><span></span><span></span></span>
+      <span class="sea-pig-feelers"></span>
+    </div>
+  </div>
   <header class="shell topbar">
     <a class="profile-link" href="https://github.com/siang951125-debug">GitHub 個人檔案<span aria-hidden="true">↗</span></a>
   </header>
