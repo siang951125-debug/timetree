@@ -150,7 +150,6 @@
       min-width: 0;
       width: min(100% - var(--inset), 22rem);
       margin-left: var(--inset);
-      padding: .9rem 1.15rem;
       border: 1px solid var(--rule);
       border-radius: .7rem;
       background: var(--card);
@@ -158,10 +157,43 @@
     }
 
     .event:nth-child(odd) .event-card { grid-column: 1; justify-self: end; margin: 0 var(--inset) 0 0; }
+    .event-card summary {
+      position: relative;
+      padding: .9rem 2.8rem .9rem 1.15rem;
+      border-radius: inherit;
+      cursor: pointer;
+      list-style: none;
+    }
+    .event-card summary::-webkit-details-marker { display: none; }
+    .event-card summary:hover { background: #f9faf3; }
+    .event-card summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     .event-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.42; overflow-wrap: anywhere; }
-    .meta { margin: 0 0 .38rem; color: var(--muted); font-size: .81rem; line-height: 1.6; }
+    .meta { display: block; margin: 0 0 .38rem; color: var(--muted); font-size: .81rem; font-weight: 400; line-height: 1.6; }
     .meta time { font-family: var(--mono); white-space: nowrap; }
-    .event-card a { display: inline-block; margin-top: .55rem; font-size: .83rem; }
+
+    .toggle-mark {
+      position: absolute;
+      top: 1rem;
+      right: .95rem;
+      display: grid;
+      width: 1.4rem;
+      height: 1.4rem;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      color: var(--green);
+    }
+    .toggle-mark::before, .toggle-mark::after { content: ""; grid-area: 1 / 1; width: .59rem; height: 1px; background: currentColor; }
+    .toggle-mark::after { rotate: 90deg; }
+    .event-card[open] .toggle-mark::after { display: none; }
+
+    .event-details { padding: .9rem 1.15rem 1.1rem; border-top: 1px solid var(--rule); }
+    .event-details section + section { margin-top: .9rem; }
+    .event-details h3 { margin: 0 0 .3rem; font-size: .88rem; }
+    .event-details p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .event-details a { display: inline-block; margin-top: .9rem; font-size: .83rem; }
+    .event-photos { display: grid; gap: .55rem; }
+    .event-photos img { display: block; width: 100%; height: auto; border-radius: .4rem; }
 
     .status { margin: 1rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.6; }
 
@@ -198,7 +230,7 @@
     <p class="status" id="timeline-status" role="status">目前還沒有活動或專案紀錄。</p>
   </main>
 
-  <!-- Records use title, date, and optional endDate, label, and URL. Dates use YYYY-MM or YYYY-MM-DD. -->
+  <!-- Dates use YYYY-MM or YYYY-MM-DD. Add optional reflection text or photos as an array of objects with src and alt. -->
   <script type="application/json" id="timeline-data">
     [
       {
@@ -206,6 +238,13 @@
         "date": "2025-08-23",
         "endDate": "2025-08-24",
         "url": "https://www.hchs.kh.edu.tw/wp-content/uploads/doc/hchs864/%E5%85%83%E6%99%BA%E5%A4%A7%E5%AD%B8%E8%B3%87%E8%A8%8A%E7%AE%A1%E7%90%86%E5%AD%B8%E7%B3%BB%E8%BE%A6%E7%90%862025%20%E6%9A%91%E6%9C%9F%E8%B3%87%E5%AE%89%E9%AB%94%E9%A9%97%E7%87%9F.pdf"
+      },
+      {
+        "title": "NCCU MAKER 2026",
+        "date": "2026-05-01",
+        "endDate": "2026-05-03",
+        "label": "Business Competition",
+        "url": "https://www.ncyu.edu.tw/fin/Subject/Detail/237197?nodeId=6218"
       },
       {
         "title": "YZUIMSC Corner",
@@ -236,6 +275,12 @@
         "date": "2026-10-12"
       },
       {
+        "title": "HITCON Cyber Range × CTF 2026",
+        "date": "2026-11-07",
+        "endDate": "2026-11-08",
+        "url": "https://hitcon.org/2026/CyberRangexCTF/index-en.html"
+      },
+      {
         "title": "AIS3 EOF CTF 2027",
         "date": "2026-12-19",
         "endDate": "2026-12-21",
@@ -257,6 +302,52 @@
       return time;
     }
 
+    function createDetailSection(label) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h3');
+      heading.textContent = label;
+      section.append(heading);
+      return section;
+    }
+
+    function createDetails(record) {
+      const body = document.createElement('div');
+      body.className = 'event-details';
+
+      const photos = createDetailSection('照片');
+      if (record.photos?.length) {
+        const gallery = document.createElement('div');
+        gallery.className = 'event-photos';
+        for (const photo of record.photos) {
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.alt || '';
+          img.loading = 'lazy';
+          gallery.append(img);
+        }
+        photos.append(gallery);
+      } else {
+        const empty = document.createElement('p');
+        empty.textContent = '尚未新增';
+        photos.append(empty);
+      }
+
+      const reflection = createDetailSection('心得');
+      const text = document.createElement('p');
+      text.textContent = record.reflection?.trim() || '尚未新增';
+      reflection.append(text);
+      body.append(photos, reflection);
+
+      if (typeof record.url === 'string' && /^https?:\/\//i.test(record.url)) {
+        const link = document.createElement('a');
+        link.href = record.url;
+        link.textContent = record.sourceLabel || '活動來源';
+        link.setAttribute('aria-label', `${record.title}：${link.textContent}`);
+        body.append(link);
+      }
+      return body;
+    }
+
     function createEvent(record) {
       const item = document.createElement('li');
       item.className = 'event';
@@ -265,27 +356,26 @@
       branch.className = 'branch';
       branch.setAttribute('aria-hidden', 'true');
 
-      const card = document.createElement('article');
+      const card = document.createElement('details');
       card.className = 'event-card';
+      const summary = document.createElement('summary');
 
-      const meta = document.createElement('p');
+      const meta = document.createElement('span');
       meta.className = 'meta';
       meta.append(createTime(record.date));
       if (record.endDate) meta.append(' – ', createTime(record.endDate));
       if (record.label) meta.append(` · ${record.label}`);
 
-      const title = document.createElement('h2');
+      const heading = document.createElement('h2');
+      const title = document.createElement('span');
       title.textContent = record.title;
       title.lang = 'en';
-      card.append(meta, title);
-
-      if (typeof record.url === 'string' && /^https?:\/\//i.test(record.url)) {
-        const link = document.createElement('a');
-        link.href = record.url;
-        link.textContent = record.sourceLabel || '活動來源';
-        link.setAttribute('aria-label', `${record.title}：${link.textContent}`);
-        card.append(link);
-      }
+      const toggle = document.createElement('span');
+      toggle.className = 'toggle-mark';
+      toggle.setAttribute('aria-hidden', 'true');
+      heading.append(meta, title, toggle);
+      summary.append(heading);
+      card.append(summary, createDetails(record));
 
       item.append(branch, card);
       return item;
