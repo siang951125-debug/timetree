@@ -4,83 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TimeTree 記錄大學期間參與的活動、完成的專案與其他經歷。">
-  <meta name="theme-color" content="#f5f5ee">
+  <meta name="theme-color" content="#081d36">
   <title>TimeTree｜我的大學紀錄</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f5f5ee;
-      --card: #fffef8;
-      --ink: #1b2a22;
-      --muted: #516052;
-      --green: #2c6046;
-      --line: #75917c;
-      --rule: #d7ded0;
+      color-scheme: dark;
+      --deep: #030913;
+      --ink: #eff8ff;
+      --muted: #aac6d9;
+      --light: #92e7ff;
+      --line: #3c7e9c;
+      --rule: #7fb7da3d;
       --sans: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
-    a { color: var(--green); text-underline-offset: .22em; }
-    a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--deep) linear-gradient(180deg, #10365a 0, #0b2546 15rem, #091b34 32rem, #061222 64%, var(--deep) 100%);
+      font-family: var(--sans);
+    }
+    a { color: var(--light); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--light); outline-offset: 5px; }
 
-    .shell { width: min(100% - 3rem, 62rem); margin-inline: auto; }
-    main { padding-bottom: 2.4rem; }
+    .shell { width: min(100% - 3rem, 64rem); margin-inline: auto; }
+    main { padding-bottom: clamp(3rem, 8vw, 6rem); }
+
+    .ocean-light {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: clamp(34rem, 62vw, 47rem);
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 35% at 50% 0%, #49ace778, transparent 95%),
+        radial-gradient(ellipse 43% 70% at 52% -10%, #396cc34d, transparent 95%);
+    }
+
+    .ocean-light::before {
+      content: "";
+      position: absolute;
+      inset: -12% -12% 0;
+      background: conic-gradient(from 134deg at 50% 0%,
+        transparent 0deg, #8be5ff28 8deg, #5ccdf232 14deg, transparent 22deg,
+        #6ccffa12 28deg, #c0f4ff56 33deg, #75d9ff1a 44deg, transparent 51deg,
+        #84dcff20 58deg, #90e7ff37 64deg, transparent 77deg);
+      filter: blur(11px);
+      mask-image: linear-gradient(#000 5%, #000a 47%, transparent 93%);
+    }
+
+    .ocean-light::after {
+      content: "";
+      position: absolute;
+      inset: -5rem -15% auto;
+      height: 15rem;
+      background: repeating-radial-gradient(ellipse at 51% 17%, transparent 0 36px, #b2ecff24 38px, transparent 43px 64px);
+      transform: rotate(-5deg) scaleY(.8);
+      mask-image: radial-gradient(ellipse at 49% 34%, #000 0, #0008 38%, transparent 71%);
+    }
+
+    .marine-snow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 7% 24%, #86c9ff88 0 1px, transparent 1.8px),
+        radial-gradient(circle at 13% 50%, #b0eaff8a 0 1.3px, transparent 2px),
+        radial-gradient(circle at 16% 9%, #b0eaff5e 0 .8px, transparent 1.7px),
+        radial-gradient(circle at 23% 38%, #72c8f6a0 0 .8px, transparent 1.7px),
+        radial-gradient(circle at 28% 67%, #72c8f66a 0 1px, transparent 2.1px),
+        radial-gradient(circle at 34% 24%, #d1f2ff80 0 1.1px, transparent 1.9px),
+        radial-gradient(circle at 36% 55%, #9cdeff67 0 .8px, transparent 1.5px),
+        radial-gradient(circle at 47% 18%, #d5f3ff98 0 1px, transparent 1.7px),
+        radial-gradient(circle at 55% 55%, #7accff82 0 1px, transparent 1.8px),
+        radial-gradient(circle at 64% 11%, #8dd7ffa0 0 1.3px, transparent 2px),
+        radial-gradient(circle at 68% 73%, #6fbbe276 0 .9px, transparent 1.5px),
+        radial-gradient(circle at 73% 42%, #a5dfff9a 0 1.15px, transparent 2px),
+        radial-gradient(circle at 80% 59%, #7ec6ff7d 0 1px, transparent 1.7px),
+        radial-gradient(circle at 84% 29%, #b8efffbd 0 1px, transparent 1.9px),
+        radial-gradient(circle at 91% 47%, #8cc8f87d 0 1.25px, transparent 2.1px),
+        radial-gradient(circle at 95% 14%, #a1eaff70 0 .85px, transparent 1.5px);
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(10px, -19px); }
+    }
 
     .topbar {
       min-height: 4.25rem;
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       border-bottom: 1px solid var(--rule);
     }
 
-    .profile-link { font-size: .85rem; font-weight: 650; text-decoration: none; }
-    .profile-link:hover { text-decoration: underline; }
+    .profile-link { color: #d3eafa; font-size: .85rem; font-weight: 600; text-decoration: none; }
+    .profile-link:hover { color: var(--light); text-decoration: underline; }
+    .profile-link span { margin-inline-start: .28rem; color: var(--light); }
 
-    .hero { padding-block: clamp(3.2rem, 8vw, 5.25rem) clamp(2rem, 5vw, 3.1rem); }
-    .intro { margin: 0 0 .9rem; color: var(--green); font-size: .9rem; font-weight: 650; letter-spacing: .11em; }
+    .hero {
+      padding-block: clamp(4.75rem, 9vw, 6.6rem) clamp(3.1rem, 7vw, 4.5rem);
+      text-align: center;
+    }
+    .intro { margin: 1.35rem 0 0; color: #d0e6fb; font-size: clamp(1rem, 2.1vw, 1.2rem); font-weight: 500; letter-spacing: .15em; }
 
     h1 {
       margin: 0;
-      font-size: clamp(3.6rem, 13vw, 8.5rem);
+      font-size: clamp(3.8rem, 12vw, 9rem);
       font-weight: 730;
       letter-spacing: -.055em;
       line-height: .92;
+      text-shadow: 0 0 4rem #7ee6fd36, 0 .09em .3em #020b2394;
     }
 
-    .summary { margin: 1.4rem 0 0; color: var(--muted); font-size: clamp(.95rem, 2vw, 1.08rem); line-height: 1.75; }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .56rem;
+      min-height: 2.65rem;
+      margin-top: 2rem;
+      padding: .5rem 1.03rem;
+      border: 1px solid #a1deff5c;
+      border-radius: 99px;
+      background: #0a24498c;
+      color: #e2f6ff;
+      font-size: .85rem;
+      font-weight: 630;
+      text-decoration: none;
+    }
+    .jump-link span { color: var(--light); }
+    .jump-link:hover { border-color: var(--light); background: #12375f; }
+    .jump-link[hidden] { display: none; }
 
     .timeline-panel {
-      --grid: 24px;
       position: relative;
-      padding: clamp(1rem, 4vw, 2.5rem);
-      overflow: hidden;
-      border: 1px solid var(--rule);
-      border-radius: 1rem;
-      background-color: #eef1e7;
-      background-image: radial-gradient(circle, #82927c45 .75px, transparent 1px);
-      background-position: center top;
-      background-size: var(--grid) var(--grid);
+      scroll-margin-top: 1.35rem;
+      background: radial-gradient(ellipse 33% 65% at 50% 3%, #21849d1c, transparent 85%);
     }
+    .timeline-panel:focus-visible { outline: 2px solid var(--light); outline-offset: 5px; border-radius: .5rem; }
 
     .timeline {
-      --arm: clamp(2.5rem, 8vw, 6.25rem);
+      --rail: 50%;
+      --arm: clamp(2.45rem, 7vw, 5.4rem);
       --elbow: clamp(.8rem, 3vw, 2.25rem);
       --inset: calc(var(--arm) + .85rem);
       --drop: 1.05rem;
       position: relative;
       list-style: none;
       margin: 0;
-      padding: 1.6rem 0 1.8rem;
+      padding: 2.1rem 0 2rem;
+      background: radial-gradient(circle at var(--rail) .38rem, #b4f3ff 0 2px, #7ee1fc55 2.8px 5.2px, transparent 6px);
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      inset: .3rem auto .3rem 50%;
+      inset: .55rem auto .3rem var(--rail);
       width: 2px;
-      background: var(--line);
+      background: linear-gradient(#77b9db, var(--line) 13%, #2d657d 90%, #396c80);
+      box-shadow: 0 0 .85rem #3295b53b;
       transform: translateX(-50%);
     }
 
@@ -88,26 +178,27 @@
       content: "";
       position: absolute;
       bottom: .05rem;
-      left: 50%;
+      left: var(--rail);
       width: .55rem;
       height: .55rem;
       border-radius: 50%;
-      background: var(--green);
+      background: #7bc2db;
+      box-shadow: 0 0 .65rem #79dbff70;
       transform: translateX(-50%);
     }
 
     .event {
       --dot: .65rem;
       --node-y: 0rem;
-      --join-y: 2.08rem;
+      --join-y: 2.38rem;
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: start;
-      padding-bottom: 1.2rem;
+      padding-bottom: 1.5rem;
     }
 
-    .event:nth-child(even) { --join-y: 1.03rem; --node-y: var(--drop); }
+    .event:nth-child(even) { --join-y: 1.33rem; --node-y: var(--drop); }
     .event:nth-child(4n + 2), .event:nth-child(4n + 3) { --dot: .95rem; }
 
     .branch {
@@ -126,9 +217,10 @@
       right: 0;
       width: var(--dot);
       height: var(--dot);
-      border: 2px solid var(--green);
+      border: 2px solid #79cee9;
       border-radius: 50%;
-      background: var(--card);
+      background: #0a213b;
+      box-shadow: 0 0 .65rem #5ce2ff64;
       transform: translate(50%, -50%);
     }
 
@@ -142,66 +234,80 @@
       border-bottom-left-radius: .5rem;
     }
 
-    .event:nth-child(4n + 2) .branch::after, .event:nth-child(4n + 3) .branch::after { background: var(--green); }
+    .event:nth-child(4n + 2) .branch::after, .event:nth-child(4n + 3) .branch::after { background: #79cee9; }
     .event:nth-child(odd) .branch { left: auto; right: 50%; transform: scaleX(-1); }
 
     .event-card {
       grid-column: 2;
       min-width: 0;
-      width: min(100% - var(--inset), 22rem);
+      width: min(100% - var(--inset), 24rem);
       margin-left: var(--inset);
       border: 1px solid var(--rule);
-      border-radius: .7rem;
-      background: var(--card);
-      box-shadow: 0 2px 0 #243d2910;
+      border-radius: .9rem;
+      background: #0c2138 linear-gradient(140deg, #153453 0, #0e263f 44%, #0a1b2d 100%);
+      box-shadow: 0 .5rem 1.4rem #020b1a5c, inset 0 1px #b2e5ff12;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
     }
 
     .event:nth-child(odd) .event-card { grid-column: 1; justify-self: end; margin: 0 var(--inset) 0 0; }
+    .event-card[open] {
+      border-color: #81d8f28c;
+      box-shadow: 0 0 0 1px #6edaf52e, 0 0 1.8rem #3ca9d636, inset 0 1px #b2e5ff20;
+    }
+    .event:has(.event-card[open]) .branch::after { border-color: #c6f6ff; box-shadow: 0 0 .95rem #74e8ffd9; }
     .event-card summary {
       position: relative;
-      padding: .9rem 2.8rem .9rem 1.15rem;
+      padding: 1.05rem 3.1rem 1.05rem 1.2rem;
       border-radius: inherit;
       cursor: pointer;
       list-style: none;
     }
     .event-card summary::-webkit-details-marker { display: none; }
-    .event-card summary:hover { background: #f9faf3; }
-    .event-card summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .event-card summary:hover { background: #85d8ff0b; }
+    .event-card summary:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
     .event-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.42; overflow-wrap: anywhere; }
-    .event-role { white-space: nowrap; }
-    .meta { display: block; margin: 0 0 .38rem; color: var(--muted); font-size: .81rem; font-weight: 400; line-height: 1.6; }
+    .event-role { color: #b8e6f7; white-space: nowrap; }
+    .meta { display: block; margin: 0 0 .4rem; color: var(--muted); font-size: .81rem; font-weight: 400; line-height: 1.6; }
     .meta time { font-family: var(--mono); white-space: nowrap; }
 
     .toggle-mark {
       position: absolute;
-      top: 1rem;
-      right: .95rem;
+      top: 1.05rem;
+      right: 1.02rem;
       display: grid;
-      width: 1.4rem;
-      height: 1.4rem;
+      width: 1.55rem;
+      height: 1.55rem;
       place-items: center;
       border: 1px solid var(--rule);
       border-radius: 50%;
-      color: var(--green);
+      background: #143854;
+      color: var(--light);
     }
     .toggle-mark::before, .toggle-mark::after { content: ""; grid-area: 1 / 1; width: .59rem; height: 1px; background: currentColor; }
     .toggle-mark::after { rotate: 90deg; }
+    .event-card[open] .toggle-mark { border-color: #81d8f28c; }
     .event-card[open] .toggle-mark::after { display: none; }
 
-    .event-details { padding: .9rem 1.15rem 1.1rem; border-top: 1px solid var(--rule); }
+    .event-details { padding: 1rem 1.2rem 1.15rem; border-top: 1px solid var(--rule); }
+    .event-card[open] .event-details { animation: reveal-detail 180ms ease-out; }
+    @keyframes reveal-detail {
+      from { opacity: .55; }
+      to { opacity: 1; }
+    }
     .event-details section + section { margin-top: .9rem; }
     .event-details h3 { margin: 0 0 .3rem; font-size: .88rem; }
     .event-details p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
     .event-details a { display: inline-block; margin-top: .9rem; font-size: .83rem; }
     .event-photos { display: grid; gap: .55rem; }
-    .event-photos img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+    .event-photos img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: .6rem; }
 
-    .status { margin: 1rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .status { margin: 1rem auto 0; color: var(--muted); font-size: .85rem; line-height: 1.6; text-align: center; }
 
     @media (max-width: 39rem) {
       .shell { width: calc(100% - 2rem); }
-      .timeline { --rail: 1rem; --arm: 2.15rem; --elbow: .65rem; }
-      .timeline::before, .timeline::after { left: var(--rail); }
+      .topbar { min-height: 3.65rem; }
+      .timeline-panel { background-position: left top; background-size: 65% 100%; background-repeat: no-repeat; }
+      .timeline { --rail: .62rem; --arm: 1.75rem; --elbow: .59rem; }
       .event { grid-template-columns: 1fr; }
       .event .branch, .event:nth-child(odd) .branch { right: auto; left: var(--rail); transform: none; }
       .event .event-card, .event:nth-child(odd) .event-card {
@@ -210,25 +316,35 @@
         width: auto;
         margin: 0 0 0 calc(var(--rail) + var(--inset));
       }
+      .event-card summary { padding-inline: .95rem 2.65rem; }
+      .event-card h2 { font-size: 1.08rem; }
+      .toggle-mark { right: .72rem; }
+      .event-details { padding-inline: .95rem; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marine-snow, .event-card[open] .event-details { animation: none; }
+      .event-card { transition: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="ocean-light" aria-hidden="true"><div class="marine-snow"></div></div>
   <header class="shell topbar">
-    <a class="profile-link" href="https://github.com/siang951125-debug">GitHub 個人檔案</a>
+    <a class="profile-link" href="https://github.com/siang951125-debug">GitHub 個人檔案<span aria-hidden="true">↗</span></a>
   </header>
-  <main class="shell">
-    <header class="hero">
-      <p class="intro">我的大學紀錄</p>
+  <main>
+    <header class="shell hero">
       <h1>TimeTree</h1>
-      <p class="summary">參加過的活動、做過的專案，以及值得記下來的事。</p>
+      <p class="intro">我的大學紀錄</p>
+      <a class="jump-link" href="#timeline" hidden>查看紀錄 <span aria-hidden="true">↓</span></a>
     </header>
 
-    <section class="timeline-panel" aria-label="大學時間軸" hidden>
+    <section class="shell timeline-panel" id="timeline" aria-label="大學時間軸" tabindex="-1" hidden>
       <ol class="timeline" role="list"></ol>
     </section>
-    <p class="status" id="timeline-status" role="status">目前還沒有活動或專案紀錄。</p>
+    <p class="shell status" id="timeline-status" role="status">目前還沒有活動或專案紀錄。</p>
   </main>
 
   <!-- Dates use YYYY-MM or YYYY-MM-DD. Add optional reflection text or photos as an array of objects with src and alt. -->
@@ -394,6 +510,7 @@
       const events = records.sort((a, b) => a.date.localeCompare(b.date)).map(createEvent);
       document.querySelector('.timeline').replaceChildren(...events);
       document.querySelector('.timeline-panel').hidden = events.length === 0;
+      document.querySelector('.jump-link').hidden = events.length === 0;
       document.querySelector('#timeline-status').hidden = events.length > 0;
     } catch (error) {
       document.querySelector('#timeline-status').textContent = '目前無法讀取紀錄。';
